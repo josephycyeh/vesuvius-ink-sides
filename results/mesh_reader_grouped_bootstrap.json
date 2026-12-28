@@ -1,0 +1,145 @@
+{
+ "note": "reversed minus usual order, argus-v3 on the mesh; percentile bootstrap over groups of overlapping windows",
+ "sheets": [
+  {
+   "sheet": "20260921094413",
+   "windows": 16,
+   "groups": 12,
+   "diff": 0.1456,
+   "ci95_grouped": [
+    0.0616,
+    0.2207
+   ]
+  },
+  {
+   "sheet": "20260927134928",
+   "windows": 23,
+   "groups": 9,
+   "diff": -0.059,
+   "ci95_grouped": [
+    -0.0908,
+    -0.0274
+   ]
+  },
+  {
+   "sheet": "20261012065813",
+   "windows": 18,
+   "groups": 6,
+   "diff": -0.0247,
+   "ci95_grouped": [
+    -0.1123,
+    -0.0027
+   ]
+  },
+  {
+   "sheet": "20261012065817",
+   "windows": 21,
+   "groups": 5,
+   "diff": -0.1102,
+   "ci95_grouped": [
+    -0.2068,
+    -0.063
+   ]
+  },
+  {
+   "sheet": "20261012065819",
+   "windows": 20,
+   "groups": 10,
+   "diff": -0.1234,
+   "ci95_grouped": [
+    -0.1798,
+    -0.058
+   ]
+  },
+  {
+   "sheet": "20261012065821",
+   "windows": 21,
+   "groups": 4,
+   "diff": -0.0816,
+   "ci95_grouped": [
+    -0.0967,
+    -0.0391
+   ]
+  },
+  {
+   "sheet": "20261012065823",
+   "windows": 17,
+   "groups": 4,
+   "diff": -0.1195,
+   "ci95_grouped": [
+    -0.1386,
+    -0.0683
+   ]
+  },
+  {
+   "sheet": "20261012073244",
+   "windows": 19,
+   "groups": 9,
+   "diff": -0.0582,
+   "ci95_grouped": [
+    -0.1277,
+    -0.0105
+   ]
+  },
+  {
+   "sheet": "fiber_only_20261029d_flatboi_in_1",
+   "windows": 21,
+   "groups": 7,
+   "diff": -0.0887,
+   "ci95_grouped": [
+    -0.1116,
+    -0.0584
+   ]
+  },
+  {
+   "sheet": "fiber_only_20261029d_flatboi_in_2",
+   "windows": 13,
+   "groups": 5,
+   "diff": -0.0743,
+   "ci95_grouped": [
+    -0.1199,
+    -0.0635
+   ]
+  },
+  {
+   "sheet": "fiber_only_20261029d_flatboi_out_1",
+   "windows": 35,
+   "groups": 6,
+   "diff": -0.0805,
+   "ci95_grouped": [
+    -0.0935,
+    -0.0153
+   ]
+  },
+  {
+   "sheet": "fiber_only_20261029d_flatboi_out_2",
+   "windows": 17,
+   "groups": 10,
+   "diff": -0.0596,
+   "ci95_grouped": [
+    -0.1073,
+    -0.0148
+   ]
+  },
+  {
+   "sheet": "fiber_only_abf2_20261029c_flatboi",
+   "windows": 15,
+   "groups": 8,
+   "diff": 0.0649,
+   "ci95_grouped": [
+    0.0117,
+    0.1318
+   ]
+  },
+  {
+   "sheet": "fiber_only_abf2_20261029c_flatboi_p28",
+   "windows": 13,
+   "groups": 5,
+   "diff": 0.0666,
+   "ci95_grouped": [
+    0.0063,
+    0.127
+   ]
+  }
+ ]
+}
