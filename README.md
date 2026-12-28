@@ -54,6 +54,8 @@ A mesh that sits a few voxels off the ink does not explain it. I shifted the sta
 2. **Benchmark.** The PHerc0846A benchmark of [ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d) orients every mesh so that most of its normals `+n` face the axis through the centre of the volume, and treats that as the written side. One of its seven sheets is `20260921094413`.
 3. **Reading without a mesh.** [yupengtang/vesuvius-3d-ink](https://github.com/yupengtang/vesuvius-3d-ink) orients the frame of each crop with the umbilicus. On `20260921094413` that scores 0.539 and the opposite frame 0.688 (16 windows, 14 better from the other side). Reversing the frame also turns the in-plane direction and re-fits the surfaces, so this is a related test, not the same one as reversing the layers on a mesh. On the two `abf2` sheets the mesh-free read shows no clear difference between the two sides (0.623 against 0.650, and 0.644 against 0.623), although the reader on the mesh prefers the outer order on both.
 
+Reported to the two projects: [jeff-j-chen/HercUeNet#3](https://github.com/jeff-j-chen/HercUeNet/issues/3) and [ToukoUrsin/ink3d#1](https://github.com/ToukoUrsin/ink3d/issues/1).
+
 ## How much does the side matter? A both-sides test on four scrolls
 
 I ran the mesh-free reader of yupengtang/vesuvius-3d-ink (argus-v3, released settings) on every crop twice, once from the side its umbilicus rule picks and once from the opposite side.
@@ -103,7 +105,7 @@ Prints whether a render of the mesh is looked at from the centre side or from ou
 
 ### Apple GPU
 
-`mac/apple-mps.patch` is a seven-line change to `ink3d_lift.py` of yupengtang/vesuvius-3d-ink (commit `ed4f05e`) that lets it run with `--device mps`: three float64 steps move to the CPU, because Apple's GPU has no float64. Output on a test crop is identical to my run-time workaround (`scripts/lift_compat.py`; `results/mps_patch_test.txt`), and with that workaround I reproduced the published numbers above. About 6 s per crop and side on an 18-core Apple laptop with 24 GB.
+`mac/apple-mps.patch` is a seven-line change to `ink3d_lift.py` of yupengtang/vesuvius-3d-ink (commit `ed4f05e`) that lets it run with `--device mps`: three float64 steps move to the CPU, because Apple's GPU has no float64. Output on a test crop is identical to my run-time workaround (`scripts/lift_compat.py`; `results/mps_patch_test.txt`), and with that workaround I reproduced the published numbers above. On the CPU the patched file gives bit-identical output to the unpatched one (`scripts/test_cpu_patch.py`; `results/cpu_patch_test.txt`); the CUDA path is unchanged by reading, I have no CUDA machine. About 6 s per crop and side on an 18-core Apple laptop with 24 GB. Sent upstream as [pull request #1](https://github.com/yupengtang/vesuvius-3d-ink/pull/1).
 
 ## Reproduce
 
@@ -157,6 +159,7 @@ python scripts/both_gt.py UP pts PHerc0814 s3://vesuvius-challenge-open-data/PHe
 python scripts/fig_letters.py HERCUENET letters_side.png
 git -C UP worktree add ../UP_PATCHED && git -C ../UP_PATCHED apply /path/to/mac/apple-mps.patch
 python scripts/test_mps_patch.py UP ../UP_PATCHED crops841/14080_3968_3328.npy UP/weights/argus-v3.pth
+python scripts/test_cpu_patch.py UP ../UP_PATCHED crops841/14080_3968_3328.npy UP/weights/argus-v3.pth   # about 15 minutes per run on the CPU
 ```
 
 The label zips are from GreenTomato5/herculaneum-strips. The both-sides runs are slow on a laptop: about 12 s per crop for the two sides, so about 9 hours for the seven PHerc0846A sheets.

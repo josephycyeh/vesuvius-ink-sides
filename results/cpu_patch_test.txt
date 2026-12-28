@@ -1,0 +1,3 @@
+upstream/vesuvius-3d-ink 879 s
+upstream/vesuvius-3d-ink-mps 800 s
+device cpu | shape (256, 256, 256) max 0.9324 0.9324 | max abs difference 0.0 | identical True
